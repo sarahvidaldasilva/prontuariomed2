@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProntuárioMed — Prontuário Digital Seguro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Login -->
+    <div id="screen-login" class="screen active">
+      <div class="login-bg">
+        <div class="login-card">
+          <div class="brand">
+            <div class="brand-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C8 2 4 6 4 10c0 5 8 12 8 12s8-7 8-12c0-4-4-8-8-8z" fill="white" opacity=".9"/><circle cx="12" cy="10" r="3" fill="white"/></svg>
+            </div>
+            <div>
+              <div class="brand-name">ProntuárioMed</div>
+              <div class="brand-sub">Plataforma segura de saúde</div>
+            </div>
+          </div>
+          <div class="login-tabs">
+            <button class="tab-btn active" onclick="setLoginTab('login')">Entrar</button>
+            <button class="tab-btn" onclick="setLoginTab('cadastro')">Cadastrar</button>
+          </div>
+
+          <div id="tab-login">
+            <div class="role-selector">
+              <button class="role-btn active" onclick="setRole('paciente', this)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Paciente
+              </button>
+              <button class="role-btn" onclick="setRole('medico', this)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Médico / Clínica
+              </button>
+            </div>
+            <div class="field">
+              <label>CPF</label>
+              <input type="text" id="login-cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)">
+            </div>
+            <div class="field">
+              <label>Senha</label>
+              <div class="pw-wrap">
+                <input type="password" id="login-senha" placeholder="••••••••" onkeydown="if(event.key==='Enter') doLogin()">
+                <button class="pw-toggle" onclick="togglePw('login-senha', this)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="login-erro" class="alert alert-erro" style="display:none"></div>
+            <button class="btn-primary" onclick="doLogin()" id="btn-login">Entrar</button>
+          </div>
+
+          <div id="tab-cadastro" style="display:none">
+            <div class="role-selector">
+              <button class="role-btn active" onclick="setRole('paciente', this, 'cad')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Paciente
+              </button>
+              <button class="role-btn" onclick="setRole('medico', this, 'cad')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Médico / Clínica
+              </button>
+            </div>
+            <div class="field">
+              <label>Nome completo</label>
+              <input type="text" id="cad-nome" placeholder="Seu nome">
+            </div>
+            <div class="field">
+              <label>CPF</label>
+              <input type="text" id="cad-cpf" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)">
+            </div>
+            <div class="field">
+              <label>E-mail (opcional)</label>
+              <input type="email" id="cad-email" placeholder="seu@email.com">
+            </div>
+            <div class="field">
+              <label>Senha (mínimo 6 caracteres)</label>
+              <div class="pw-wrap">
+                <input type="password" id="cad-senha" placeholder="••••••••">
+                <button class="pw-toggle" onclick="togglePw('cad-senha', this)">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="lgpd-consent">
+              <input type="checkbox" id="consent-lgpd">
+              <label for="consent-lgpd">Concordo com o armazenamento dos meus dados conforme a <strong>LGPD (Lei 13.709/2018)</strong> e os Termos de Uso.</label>
+            </div>
+            <div id="cad-erro" class="alert alert-erro" style="display:none"></div>
+            <button class="btn-primary" onclick="doCadastro()" id="btn-cad">Criar conta</button>
+          </div>
+
+          <div class="lgpd-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Dados protegidos por criptografia AES-256 · LGPD compliant
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- App -->
+    <div id="screen-app" class="screen" style="display:none">
+      <div class="app-layout">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-brand">
+            <div class="brand-icon sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C8 2 4 6 4 10c0 5 8 12 8 12s8-7 8-12c0-4-4-8-8-8z" fill="white" opacity=".9"/><circle cx="12" cy="10" r="3" fill="white"/></svg>
+            </div>
+            <span>ProntuárioMed</span>
+          </div>
+          <div class="sidebar-user">
+            <div class="user-av" id="user-av">MP</div>
+            <div>
+              <div class="user-name" id="user-name">Carregando...</div>
+              <div class="user-cpf" id="user-cpf">CPF: —</div>
+              <span class="role-badge" id="user-role-badge">paciente</span>
+            </div>
+          </div>
+          <nav class="sidebar-nav">
+            <div class="nav-section-label">Menu</div>
+            <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              Início
+            </a>
+            <a class="nav-item" data-page="arquivos" onclick="navigate('arquivos')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span id="nav-arquivos-label">Meus arquivos</span>
+              <span class="nav-count" id="nav-count" style="display:none">0</span>
+            </a>
+            <a class="nav-item" data-page="upload" onclick="navigate('upload')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+              <span id="nav-upload-label">Enviar exame</span>
+            </a>
+            <a class="nav-item medico-only" data-page="pacientes" onclick="navigate('pacientes')" style="display:none">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Pacientes
+            </a>
+            <a class="nav-item" data-page="lgpd" onclick="navigate('lgpd')">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Privacidade & LGPD
+            </a>
+          </nav>
+          <button class="logout-btn" onclick="doLogout()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sair da conta
+          </button>
+        </aside>
+
+        <main class="main-content">
+          <!-- Dashboard -->
+          <div id="page-dashboard" class="page active">
+            <div class="page-header">
+              <div>
+                <h1 id="dash-hello">Olá!</h1>
+                <p class="page-sub" id="dash-sub">Seu prontuário digital seguro</p>
+              </div>
+            </div>
+            <div class="privacy-strip">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Todos os arquivos são criptografados. Acesso auditado conforme a LGPD (Art. 11).
+            </div>
+            <div class="stats-grid" id="stats-grid">
+              <div class="stat-card"><div class="stat-label">Total de arquivos</div><div class="stat-val" id="s-total">—</div></div>
+              <div class="stat-card"><div class="stat-label">Exames</div><div class="stat-val" id="s-exames">—</div></div>
+              <div class="stat-card"><div class="stat-label">Relatórios</div><div class="stat-val" id="s-relatorios">—</div></div>
+              <div class="stat-card"><div class="stat-label">Receituários</div><div class="stat-val" id="s-receituarios">—</div></div>
+            </div>
+            <div class="section-title">Arquivos recentes</div>
+            <div id="dash-files" class="file-list"></div>
+            <div class="empty-state" id="dash-empty" style="display:none">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <p>Nenhum arquivo ainda.</p>
+              <button class="btn-primary sm" onclick="navigate('upload')">Enviar primeiro arquivo</button>
+            </div>
+          </div>
+
+          <!-- Arquivos -->
+          <div id="page-arquivos" class="page" style="display:none">
+            <div class="page-header">
+              <div>
+                <h1 id="arq-title">Meus arquivos</h1>
+                <p class="page-sub">Todos os seus documentos de saúde</p>
+              </div>
+              <div class="header-actions">
+                <input type="text" class="search-input" placeholder="Buscar..." oninput="filtrarArquivos(this.value)">
+                <select id="filtro-cat" onchange="filtrarArquivos()">
+                  <option value="">Todos os tipos</option>
+                  <option value="exame">Exames</option>
+                  <option value="relatorio">Relatórios</option>
+                  <option value="receituario">Receituários</option>
+                  <option value="video">Vídeos</option>
+                </select>
+              </div>
+            </div>
+            <div id="arq-files" class="file-list"></div>
+            <div class="empty-state" id="arq-empty" style="display:none">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <p>Nenhum arquivo encontrado.</p>
+            </div>
+          </div>
+
+          <!-- Upload -->
+          <div id="page-upload" class="page" style="display:none">
+            <div class="page-header">
+              <div>
+                <h1 id="upload-title">Enviar arquivo</h1>
+                <p class="page-sub" id="upload-sub">Adicione exames e documentos de saúde</p>
+              </div>
+            </div>
+            <div class="upload-card">
+              <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+                <input type="file" id="file-input" style="display:none" accept=".pdf,.jpg,.jpeg,.png,.mp4,.mov" onchange="handleFileSelect(this)">
+                <div class="drop-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                </div>
+                <p><strong>Clique para selecionar</strong> ou arraste aqui</p>
+                <p class="drop-sub" id="drop-sub">PDF, JPG, PNG · Máx. 100MB</p>
+              </div>
+              <div id="file-preview" style="display:none" class="file-preview-box">
+                <div class="preview-icon" id="preview-icon"></div>
+                <div>
+                  <div class="preview-name" id="preview-name"></div>
+                  <div class="preview-size" id="preview-size"></div>
+                </div>
+                <button class="icon-btn danger" onclick="clearFile()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label>Tipo de arquivo</label>
+                  <select id="up-categoria">
+                    <option value="exame">Exame de imagem / Laboratorial</option>
+                    <option value="video">Vídeo de exame</option>
+                    <option value="relatorio" class="medico-opt" style="display:none">Relatório médico</option>
+                    <option value="receituario" class="medico-opt" style="display:none">Receituário</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Data do exame</label>
+                  <input type="date" id="up-data">
+                </div>
+              </div>
+              <div class="field medico-only" id="up-paciente-field" style="display:none">
+                <label>Paciente</label>
+                <select id="up-paciente">
+                  <option value="">Selecione o paciente...</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Observação (opcional)</label>
+                <input type="text" id="up-obs" placeholder="Ex: Raio-X tórax AP, Dr. Carlos">
+              </div>
+              <div class="lgpd-consent-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Ao enviar, você confirma o consentimento de armazenamento conforme a <strong>LGPD</strong>. O arquivo será criptografado e acessível apenas por você e profissionais autorizados.
+              </div>
+              <div id="upload-erro" class="alert alert-erro" style="display:none"></div>
+              <div id="upload-ok" class="alert alert-ok" style="display:none"></div>
+              <div class="upload-progress" id="upload-progress" style="display:none">
+                <div class="progress-bar" id="progress-bar"></div>
+              </div>
+              <div style="display:flex;gap:12px;margin-top:1rem">
+                <button class="btn-outline" onclick="navigate('arquivos')">Cancelar</button>
+                <button class="btn-primary" onclick="doUpload()" id="btn-upload">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+                  Enviar arquivo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pacientes (médico) -->
+          <div id="page-pacientes" class="page" style="display:none">
+            <div class="page-header">
+              <div>
+                <h1>Pacientes cadastrados</h1>
+                <p class="page-sub">Gerencie prontuários e envie documentos</p>
+              </div>
+              <input type="text" class="search-input" placeholder="Buscar por nome ou CPF..." oninput="filtrarPacientes(this.value)">
+            </div>
+            <div id="pacientes-list"></div>
+          </div>
+
+          <!-- LGPD -->
+          <div id="page-lgpd" class="page" style="display:none">
+            <div class="page-header">
+              <div>
+                <h1>Privacidade & LGPD</h1>
+                <p class="page-sub">Seus direitos e controle sobre seus dados</p>
+              </div>
+            </div>
+            <div class="lgpd-cards">
+              <div class="lgpd-card">
+                <div class="lgpd-card-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                <h3>Direito de acesso</h3>
+                <p>Você pode visualizar todos os dados que temos sobre você a qualquer momento.</p>
+              </div>
+              <div class="lgpd-card">
+                <div class="lgpd-card-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <h3>Consentimento</h3>
+                <p>Seus dados só são usados com sua autorização explícita. Revogar é simples.</p>
+              </div>
+              <div class="lgpd-card">
+                <div class="lgpd-card-icon amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3"/></svg></div>
+                <h3>Portabilidade</h3>
+                <p>Exporte todos os seus dados e arquivos a qualquer momento.</p>
+              </div>
+              <div class="lgpd-card">
+                <div class="lgpd-card-icon red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+                <h3>Exclusão de dados</h3>
+                <p>Solicite a exclusão completa da sua conta e todos os arquivos.</p>
+              </div>
+            </div>
+            <div class="section-title" style="margin-top:2rem">Histórico de acessos (últimas 50 ações)</div>
+            <div id="logs-list" class="logs-list"></div>
+            <div style="display:flex;gap:12px;margin-top:1.5rem">
+              <button class="btn-outline" onclick="exportarDados()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Exportar meus dados
+              </button>
+              <button class="btn-danger" onclick="confirmarExclusao()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Solicitar exclusão de dados
+              </button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
